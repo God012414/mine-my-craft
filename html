@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Job</title>
+</head>
+<body>
+<button id="openTab">job</button>
+
+<script>
+document.getElementById('openTab').addEventListener('click', () => {
+  // The URL you want to load inside the iframe
+  const targetUrl = "https://eaglercraft.dev/clients/Tuff%20Client%20WASM/";
+
+  // Open a new blank tab
+  const newTab = window.open('about:blank', '_blank');
+
+  if (newTab) {
+    // Write HTML into the new tab, including an iframe with the target URL
+    newTab.document.write(`
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <title>get a life</title>
+          <style>
+            body, html {
+              margin: 0;
+              padding: 0;
+              height: 100%;
+              width: 100%;
+              overflow: hidden;
+            }
+            iframe {
+              border: none;
+              width: 100%;
+              height: 100%;
+            }
+          </style>
+        </head>
+        <body>
+          <iframe src="${targetUrl}" title="get a life"></iframe>
+        </body>
+      </html>
+    `);
+    newTab.document.close();
+  } else {
+    alert("Pop-up blocked! Please allow pop-ups for this site.");
+  }
+});
+</script>
+</body>
+</html>
+
+
